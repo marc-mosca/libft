@@ -38,7 +38,7 @@ Include the library header
 And compile with:
 
 ```shell
-cc main.c libft.a -I includes
+cc main.c libft.a -I .
 ```
 
 Example:
