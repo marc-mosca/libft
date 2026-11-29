@@ -11,7 +11,7 @@ CFLAGS = -Wall -Wextra -Werror
 AR = ar
 ARFLAGS = rcs
 
-SOURCES = ft_strlen.c
+SOURCES = ft_isupper.c ft_strlen.c
 
 VPATH = $(SOURCES_DIRECTORY)/:$(SOURCES_DIRECTORY)/libc/:
 OBJECTS = $(addprefix $(OBJECTS_DIRECTORY)/, $(SOURCES:.c=.o))
