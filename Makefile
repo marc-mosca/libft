@@ -11,30 +11,32 @@ CFLAGS = -Wall -Wextra -Werror
 AR = ar
 ARFLAGS = rcs
 
+SOURCES = ft_strlen.c
+
 VPATH = $(SOURCES_DIRECTORY)/:$(SOURCES_DIRECTORY)/libc/:
 OBJECTS = $(addprefix $(OBJECTS_DIRECTORY)/, $(SOURCES:.c=.o))
 
 # Rules
 
 all:
-	$(MAKE) $(BINARY_DIRECTORY)/$(BINARY_NAME)
+	$(MAKE) $(BINARIES_DIRECTORY)/$(BINARY_NAME)
 
 build:
 	@docker build -t libft:latest .
 
-$(BINARY_DIRECTORY)/$(BINARY_NAME): $(OBJECTS)
+$(BINARIES_DIRECTORY)/$(BINARY_NAME): $(OBJECTS)
 	@mkdir -p $(dir $@);
 	$(AR) $(ARFLAGS) $@ $^
 
 $(OBJECTS_DIRECTORY)/%.o: %.c libft.h
 	@mkdir -p $(dir $@);
-	$(CC) $(CFLAGS) -I $(HEADERS_DIRECTORY) -c $< -o $@
+	$(CC) $(CFLAGS) -I . -c $< -o $@
 
 clean:
 	$(RM) $(OBJECTS)
 
 fclean: clean
-	$(RM) $(BINARY_DIRECTORY)/$(BINARY_NAME)
+	$(RM) $(BINARIES_DIRECTORY)/$(BINARY_NAME)
 
 re:
 	@$(MAKE) fclean

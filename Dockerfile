@@ -9,7 +9,7 @@ WORKDIR /app
 COPY . .
 
 # Compile the source code and generate the binary file
-RUN make build
+RUN make all
 
 # Use a new container to run the program
 FROM alpine:latest
@@ -17,7 +17,7 @@ FROM alpine:latest
 WORKDIR /app
 
 # Copy binary to new container
- COPY --from=build-environment /app/libft.a ./libft.a
+COPY --from=build-environment /app/bin/libft.a ./libft.a
 
 # At last run the program
 CMD ["ls"]
