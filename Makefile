@@ -1,3 +1,4 @@
+include config/includes.mk
 include config/sources.mk
 
 # Properties
@@ -9,7 +10,7 @@ SOURCES_DIRECTORY = src
 BINARY_NAME = libft.a
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror $(sort $(addprefix -I ./, $(dir $(HEADERS))))
 AR = ar
 ARFLAGS = rcs
 
@@ -27,9 +28,9 @@ $(BINARIES_DIRECTORY)/$(BINARY_NAME): $(OBJECTS)
 	@mkdir -p $(dir $@);
 	$(AR) $(ARFLAGS) $@ $^
 
-$(OBJECTS_DIRECTORY)/%.o: %.c libft.h
+$(OBJECTS_DIRECTORY)/%.o: %.c $(HEADERS)
 	@mkdir -p $(dir $@);
-	$(CC) $(CFLAGS) -I . -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJECTS)
