@@ -6,7 +6,7 @@
 /*   By: mmosca <mmosca@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:02:25 by mmosca            #+#    #+#             */
-/*   Updated: 2026/11/30 17:08:33 by mmosca           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:01:41 by mmosca           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 /**
  * @brief Checks whether a character is a lowercase letter.
  *
- * @param c The character to check.
+ * @param character The character to check.
  * @return True if the character is a lowercase letter (a-z), false otherwise.
  */
-bool	ft_islower(unsigned char c)
+bool	ft_islower(int character)
 {
-	return (c >= 'a' && c <= 'z');
+	return (character >= ASCII_LOWERCASE_A && character <= ASCII_LOWERCASE_Z);
 }

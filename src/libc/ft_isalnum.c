@@ -15,11 +15,11 @@
 /**
  * @brief Checks whether a character is alphanumeric.
  *
- * @param c The character to check.
+ * @param character The character to check.
  * @return True if the character is an alphabetic letter (A-Z or a-z) or a
  * digit (0-9), false otherwise.
  */
-bool	ft_isalnum(unsigned char c)
+bool	ft_isalnum(int character)
 {
-	return (true == ft_isalpha(c) || true == ft_isdigit(c));
+	return (true == ft_isalpha(character) || true == ft_isdigit(character));
 }
