@@ -6,7 +6,7 @@
 /*   By: mmosca <mmosca@student.42lyon.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/21 12:55:53 by mmosca            #+#    #+#             */
-/*   Updated: 2026/09/21 12:56:01 by mmosca           ###   ########.fr       */
+/*   Updated: 2026/11/30 17:09:26 by mmosca           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@
  * @param s Pointer to the null-terminated string to measure.
  * @return The number of characters that precede the terminating NUL character.
  */
-size_t  ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
-    size_t	length;
+	size_t	length;
 
-    length = 0;
-    while (NULL != s && EOL != s[length])
-    {
-        length++;
-    }
-    return (length);
+	length = 0;
+	while (NULL != s && EOL != s[length])
+	{
+		length++;
+	}
+	return (length);
 }
